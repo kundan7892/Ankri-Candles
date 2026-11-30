@@ -15,10 +15,10 @@
 
   <!-- Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script type="module" crossorigin src="/assets/main-fTkocDqu.js"></script>
+  <script type="module" crossorigin src="/assets/main-B2Ji6M89.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/styles-Deuu6q3s.js">
   <link rel="stylesheet" crossorigin href="/assets/styles-BggLCBiB.css">
-  <link rel="stylesheet" crossorigin href="/assets/main-BJW7bZn9.css">
+  <link rel="stylesheet" crossorigin href="/assets/main-CQiSyJ72.css">
 </head>
 
 <body>
@@ -46,6 +46,11 @@
         <a href="#gift-finder" class="nav-link">Gifts</a>
         <a href="#about" class="nav-link">Refill & Subscription</a>
         <a href="#about" class="nav-link">About</a>
+        <a href="#" class="nav-link" id="enter-zen-space-btn"
+          style="display:inline-flex; align-items:center; gap:6px; border:1px solid rgba(212,175,55,0.4); padding:4px 12px; border-radius:30px; background:rgba(212,175,55,0.1); color:#D4AF37; font-weight:600;">
+          <i data-lucide="flame" style="width:14px;height:14px;color:#D4AF37;"></i>
+          <span>Zen Sanctuary</span>
+        </a>
         <a href="#" class="nav-link" id="bulk-order-nav-link">Bulk Order</a>
         <a href="#" class="nav-link" id="nav-ai-btn"
           style="display:inline-flex; align-items:center; gap:6px; border:1px solid #D4AF37; padding:4px 12px; border-radius:30px; background:rgba(212,175,55,0.08); color:inherit;"><i
@@ -100,6 +105,11 @@
         <div class="hero-ctas animate-up delay-2">
           <a href="#collection" class="btn btn-hero-glow">Shop Now</a>
           <a href="#customizer" class="btn btn-hero-outline">Customize Candle</a>
+          <button type="button" class="btn btn-hero-ambient" id="hero-light-atmosphere-btn"
+            style="display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,0.12);border:1.5px solid #d4af37;color:#fff;backdrop-filter:blur(8px);border-radius:9999px;padding:0.75rem 1.6rem;font-weight:600;font-size:0.9rem;cursor:pointer;transition:all 0.3s ease;">
+            <span style="font-size:1.1rem;display:inline-block;" id="hero-flame-emoji">🕯️</span>
+            <span id="hero-flame-btn-text">Light Candle Atmosphere</span>
+          </button>
         </div>
         <!-- Trust Icons -->
         <div class="hero-trust animate-up delay-2"
@@ -4071,8 +4081,18 @@
     });
   </script>
 
+  <!-- Floating Embers Canvas for Candle Ambiance -->
+  <canvas id="ambient-embers-canvas"></canvas>
+
+  <!-- Floating Sanctuary Interactive Pill -->
+  <button class="floating-sanctuary-pill" id="floating-zen-trigger-btn" aria-label="Open Zen Sanctuary & ASMR" title="Open Zen Sanctuary & ASMR">
+    <span class="flame-icon-pulse">🔥</span>
+    <span>Zen Sanctuary • ASMR</span>
+  </button>
+
   <!-- Main Script -->
-  <!-- Product Detail Page Modal -->
+  <!-- Product Detail Page Modal -->
+  <!-- Interactive Atmosphere & Sensory Engine -->
 
   <script>
     if (window.lucide) {

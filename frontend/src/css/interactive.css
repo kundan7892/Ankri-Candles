@@ -1,0 +1,194 @@
+/* ============================================================
+   ANKRI CANDLE — Interactive Atmosphere & Sensory Experience
+   ============================================================ */
+
+/* ── 1. Candle Atmosphere / Night Glow Mode ── */
+body.candle-atmosphere-active {
+  transition: background 1.2s ease;
+}
+
+body.candle-atmosphere-active::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 25%, rgba(255, 170, 50, 0.12) 0%, rgba(18, 12, 6, 0.5) 85%);
+  z-index: 990;
+  transition: opacity 1.2s ease;
+  mix-blend-mode: multiply;
+}
+
+/* ── 2. Floating Ambient Embers Canvas ── */
+#ambient-embers-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 991;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+body.candle-atmosphere-active #ambient-embers-canvas {
+  opacity: 1;
+}
+
+/* ── 3. Floating Zen Sanctuary Pill Widget ── */
+.floating-sanctuary-pill {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(22, 26, 23, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 15px rgba(212, 175, 55, 0.2);
+  border-radius: 9999px;
+  padding: 10px 18px;
+  color: #f7f3ee;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.floating-sanctuary-pill:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: #d4af37;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45), 0 0 25px rgba(212, 175, 55, 0.35);
+  background: rgba(30, 36, 32, 0.96);
+}
+
+.floating-sanctuary-pill .flame-icon-pulse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224, 122, 95, 0.35) 0%, transparent 70%);
+  animation: flamePulse 2s infinite ease-in-out;
+}
+
+@keyframes flamePulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px #e07a5f); }
+  50% { transform: scale(1.2); filter: drop-shadow(0 0 8px #f4a261); }
+}
+
+/* ── 4. Card Interactive Flame Overlay & Button ── */
+.shop-card-image-wrap {
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.5s ease, transform 0.35s ease;
+}
+
+.shop-card-image-wrap.card-lit {
+  box-shadow: 0 0 35px 8px rgba(255, 170, 40, 0.45) !important;
+}
+
+.card-flame-overlay {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 22px;
+  height: 42px;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.35s ease;
+  z-index: 10;
+}
+
+.card-flame-overlay.lit {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.card-flame-outer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #ffb703 0%, #fb8500 50%, rgba(255, 69, 0, 0.85) 85%, transparent 100%);
+  border-radius: 50% 50% 35% 35%;
+  filter: blur(1.5px);
+  animation: cardFlameFlicker 0.22s infinite alternate ease-in-out;
+  box-shadow: 0 0 24px 10px rgba(255, 183, 3, 0.6);
+}
+
+.card-flame-inner {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 9px;
+  height: 20px;
+  background: #ffffff;
+  border-radius: 50% 50% 40% 40%;
+  box-shadow: 0 0 10px #fff;
+}
+
+@keyframes cardFlameFlicker {
+  0% { transform: scale(1) skewX(-1.5deg); }
+  50% { transform: scale(1.05, 0.97) skewX(0.5deg); }
+  100% { transform: scale(0.96, 1.04) skewX(2deg); }
+}
+
+/* Light Candle button on shop cards */
+.shop-card-light-btn {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(20, 24, 22, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  z-index: 5;
+  transition: all 0.25s ease;
+}
+
+.shop-card-light-btn:hover {
+  background: rgba(212, 175, 55, 0.9);
+  color: #1a1612;
+  border-color: #d4af37;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+}
+
+.shop-card-light-btn.active {
+  background: #d4af37;
+  color: #1a1612;
+  border-color: #d4af37;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+}
+
+/* ── 5. 3D Tilt Experience on Cards ── */
+.shop-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transform-style: preserve-3d;
+}
+
+/* ── 6. Hero Ambient Toggle Button ── */
+#hero-light-atmosphere-btn.active {
+  background: #d4af37 !important;
+  color: #1a1612 !important;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.6) !important;
+}
