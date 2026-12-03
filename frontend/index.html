@@ -394,6 +394,103 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════
+         INTERACTIVE MOOD & SCENT PAIRING STUDIO
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="scent-mood-studio" class="mood-studio-section">
+      <div class="mood-studio-inner">
+        <div class="mood-studio-header">
+          <span class="mood-studio-tag">Interactive Sensory Studio</span>
+          <h2 class="mood-studio-title">Find Your Mood, Preview the Glow</h2>
+          <p class="mood-studio-subtitle">
+            Pick your moment below to preview the live candlelight ambiance, explore the scent pyramid, and calculate how long your candle will last.
+          </p>
+        </div>
+
+        <!-- Mood Selector Pills -->
+        <div class="mood-pills-row" role="tablist" aria-label="Candle Moods">
+          <button type="button" class="mood-pill-btn active" data-mood="festive">🎄 Festive Warmth</button>
+          <button type="button" class="mood-pill-btn" data-mood="focus">📖 Deep Focus</button>
+          <button type="button" class="mood-pill-btn" data-mood="unwind">🌙 Evening Unwind</button>
+          <button type="button" class="mood-pill-btn" data-mood="morning">☀️ Fresh Morning</button>
+          <button type="button" class="mood-pill-btn" data-mood="energize">🍊 Citrus &amp; Smoke</button>
+        </div>
+
+        <!-- 2-Column Studio Grid -->
+        <div class="mood-studio-grid">
+          <!-- Left: Live Room Glow Visualizer -->
+          <div class="mood-room-stage" id="mood-room-stage">
+            <div class="mood-room-ambient-orb" id="mood-room-orb"></div>
+
+            <div class="mood-room-topbar">
+              <span class="mood-room-badge" id="mood-room-badge">Holiday &amp; Cozy</span>
+              <span class="mood-room-time" id="mood-room-time">Winter Evening • 7:30 PM</span>
+            </div>
+
+            <div class="mood-candle-center">
+              <div class="mood-aroma-wisps" aria-hidden="true">
+                <span class="mood-wisp"></span>
+                <span class="mood-wisp"></span>
+                <span class="mood-wisp"></span>
+              </div>
+
+              <div class="mood-live-flame" id="mood-live-flame" title="Click flame to toggle">
+                <div class="card-flame-outer"></div>
+                <div class="card-flame-inner"></div>
+              </div>
+
+              <div class="mood-candle-vessel">
+                <div class="mood-candle-wax" id="mood-candle-wax">
+                  <div class="mood-vessel-label">
+                    <div class="mood-vessel-label-brand">ANKRI STUDIO</div>
+                    <div class="mood-vessel-label-name" id="mood-vessel-label-name">Christmas Reindeer Candle</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="mood-room-quote" id="mood-room-quote">
+              "Warm spiced cinnamon and creamy vanilla wrapping the room in holiday cheer."
+            </p>
+          </div>
+
+          <!-- Right: Fragrance Pyramid, Burn Calculator & Product Match -->
+          <div class="mood-details-card">
+            <div class="mood-pyramid-block">
+              <h3>Fragrance Pyramid</h3>
+              <div id="mood-pyramid-notes"></div>
+            </div>
+
+            <div class="mood-burn-calc">
+              <div class="mood-calc-header">
+                <span>Daily Burn Ritual</span>
+                <span id="mood-daily-hours">2 hrs/day</span>
+              </div>
+              <input type="range" id="mood-burn-slider" class="mood-calc-slider" min="1" max="6" step="0.5" value="2"
+                aria-label="Daily burn hours">
+              <div class="mood-calc-stats">
+                <span>Total Burn: <strong id="mood-total-hours">~35 hrs</strong></span>
+                <span>Lasts: <strong id="mood-total-days">~18 evenings</strong></span>
+              </div>
+            </div>
+
+            <div class="mood-match-box">
+              <img src="/images/christmas-reindeer-candle.jpg" alt="Matched Candle" class="mood-match-img" id="mood-match-img">
+              <div class="mood-match-info">
+                <div class="mood-match-kicker">Perfect Match</div>
+                <div class="mood-match-name" id="mood-match-name">Christmas Reindeer Candle</div>
+                <div class="mood-match-price" id="mood-match-price">₹449</div>
+              </div>
+              <div class="mood-match-actions">
+                <button type="button" class="mood-btn-primary" id="mood-add-btn">Add to Bag</button>
+                <button type="button" class="mood-btn-ghost" id="mood-view-btn">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
          GIFT FINDER MODULE (Multi-Step Quiz)
          ═══════════════════════════════════════════════════════════ -->
     <section id="gift-finder" class="gf-section">
@@ -4095,6 +4192,8 @@
   <script type="module" src="/src/js/pdp.js"></script>
   <!-- Interactive Atmosphere & Sensory Engine -->
   <script type="module" src="/src/js/interactive-atmosphere.js"></script>
+  <!-- Interactive Mood & Scent Pairing Studio -->
+  <script type="module" src="/src/js/mood-studio.js"></script>
 
   <script>
     if (window.lucide) {
